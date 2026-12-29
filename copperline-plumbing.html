@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copperline Plumbing | Leaks, drains and water heaters</title>
+<meta name="description" content="Local plumber for leak repairs, drain clearing, water heaters and bathroom plumbing. Request a quote online.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f8f8;--card:#fff;--ink:#0b2a3b;--muted:#4c6572;--deep:#082335;--on:#eaf8f8;--aqua:#6fdcd3;--copper:#b8622d;--line:#cfe3e4}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#06161f;--card:#0c2533;--ink:#e6f4f5;--muted:#9bb8c2;--deep:#03101a;--line:#1c3d4d;--copper:#cf7a42}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:1rem}
+h3{font-size:1.35rem;margin-bottom:.4rem}
+p{color:var(--muted)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 2.5rem);margin:auto}
+section{padding:6rem 0}
+.btn{display:inline-block;background:linear-gradient(110deg,var(--copper) 40%,#eeaa73 50%,var(--copper) 60%) 100% 0/250% 100%;color:#fff;font-family:inherit;font-weight:700;font-size:1rem;border:0;border-radius:99px;padding:.85rem 1.6rem;cursor:pointer;transition:background-position .6s,transform .2s}
+.btn:hover{background-position:0 0;transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+
+.pipe{position:fixed;z-index:30;left:0;top:0;height:6px;width:100%;background:var(--copper)}
+.pipe i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+header{position:fixed;z-index:20;top:6px;width:100%;color:#fff;transition:.3s}
+header.solid{background:rgba(8,35,53,.94);box-shadow:0 8px 30px #0004}
+nav{display:flex;align-items:center;gap:1.8rem;padding:.8rem 0}
+.logo{font-weight:800;font-size:1.45rem;margin-right:auto}
+.links{display:flex;align-items:center;gap:1.6rem}
+#menu{display:none;background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:.4rem .8rem;font-family:inherit}
+
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#0e4a62,#12778a 60%,#b8622d)}
+.ph::after{content:attr(data-img);position:absolute;right:.8rem;bottom:.6rem;color:#fffb;font-size:.75rem}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .7s}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;color:#fff;background:var(--deep);padding:9rem 0 8rem;overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{animation:zoom 16s ease-out both;scale:-1 1;object-position:20% 10%}
+@keyframes zoom{from{transform:scale(1.18)}}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#082335f2,#08233599 60%,#08233533)}
+.hero .wrap{position:relative;z-index:3}
+h1{font-size:clamp(2.8rem,8vw,6rem);max-width:12ch}
+.hero p{color:#d6eef0;font-size:1.2rem;max-width:34rem;margin:1.4rem 0 2rem}
+.hero .wrap>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation-delay:.15s!important}.actions{animation-delay:.3s!important;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.ripple{position:absolute;z-index:2;width:20px;height:20px;margin:-10px;border:2px solid var(--aqua);border-radius:50%;pointer-events:none;animation:ripple 1.4s ease-out forwards}
+@keyframes ripple{to{transform:scale(9);opacity:0}}
+.wave{position:absolute;z-index:3;bottom:-1px;left:0;width:200%;height:80px;fill:var(--bg);animation:wave 11s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+.ticker{overflow:hidden;background:var(--copper);color:#fff;font-weight:700;white-space:nowrap;padding:.8rem 0}
+.ticker div{display:inline-block;animation:wave 25s linear infinite}
+.ticker span{padding:0 1.6rem}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem}
+.service{background:var(--card);border:1px solid var(--line);border-radius:6px 40px 6px 6px;padding:2rem;position:relative;overflow:hidden}
+.service::before{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,var(--copper),var(--aqua));transform:scaleX(.12);transform-origin:left;transition:transform .5s}
+.service:hover::before{transform:scaleX(1)}
+
+.drip{background:var(--deep);color:var(--on)}
+.drip p{color:#a9cdd4}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.meter{border:1px solid #ffffff26;border-radius:24px;padding:2rem;text-align:center}
+.tank{height:220px;width:140px;margin:0 auto 1rem;border:6px solid var(--copper);border-top:0;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.water{position:absolute;bottom:0;width:100%;height:25%;background:var(--aqua);transition:height .6s cubic-bezier(.3,1.6,.5,1)}
+output{display:block;font-size:2.8rem;font-weight:800;color:var(--aqua)}
+input[type=range]{width:100%;accent-color:var(--copper);margin:1rem 0}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1rem;margin-top:2.5rem}
+.gallery figure{border-radius:16px}
+.gallery figure:first-child{grid-area:span 2/span 2}
+.gallery figure:nth-child(4){grid-column:span 2}
+.gallery figure:hover img{transform:scale(1.08)}
+figcaption{position:absolute;z-index:2;left:.8rem;top:.8rem;background:#082335d9;color:#fff;border-radius:99px;padding:.25rem .8rem;font-size:.85rem}
+.about .ph img{object-position:75% 50%}
+.about .ph{aspect-ratio:1;border-radius:200px 200px 16px 16px}
+.steps{list-style:none;margin-top:1.8rem}
+.steps li{border-left:4px solid var(--copper);padding:0 0 1.4rem 1.4rem;position:relative}
+.steps li::before{content:"";position:absolute;left:-9px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--aqua)}
+
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2rem;display:grid;gap:1rem}
+label{font-weight:700;font-size:.9rem}
+input:not([type=range]),select,textarea{display:block;width:100%;margin-top:.3rem;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+footer{background:var(--deep);padding:3rem 0;color:var(--on)}
+
+.js .rv{opacity:0;transform:translateY(45px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),clip-path 1.1s;transition-delay:var(--d,0s)}
+.js .rv.left{transform:translateX(-60px)}
+.js .rv.right{transform:translateX(60px)}
+.js .rv.wipe{opacity:1;transform:none;clip-path:inset(100% 0 0 0)}
+.js .rv.in{opacity:1;transform:none;clip-path:inset(0)}
+.js .gallery .wipe,.js .about .wipe{clip-path:inset(0 0 92% 0);opacity:0}
+.js .gallery .wipe.in,.js .about .wipe.in{clip-path:inset(0);opacity:1}
+
+.alt{background:var(--card)}
+.alt .service{background:var(--bg)}
+.prose p{margin-bottom:1rem;font-size:1.08rem}
+.service ul{margin:1rem 0 0 1.1rem;color:var(--muted)}
+.service li::marker{color:var(--copper)}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+summary{cursor:pointer;font-weight:700;font-size:1.15rem}
+details p{margin-top:.7rem;max-width:70ch;animation:rise .4s both}
+@media (max-width:800px){
+#menu{display:block}
+.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;padding:1.5rem}
+.links.open{display:flex}
+.grid,.split{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+section{padding:4rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="pipe" aria-hidden="true"><i></i></div>
+<header><nav class="wrap" aria-label="Main">
+  <a class="logo" href="#top">Copperline Plumbing</a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <div class="links">
+    <a href="#services">Services</a><a href="#leak">Leak check</a><a href="#work">Gallery</a><a href="#about">About</a><a href="#faq">FAQ</a>
+    <a class="btn" href="#contact">Get a quote</a>
+  </div>
+</nav></header>
+
+<main id="top">
+<section class="hero">
+  <div class="ph" data-img="images/header.jpg"><img src="images/header.jpg" alt="" onerror="this.remove()"></div>
+  <div class="shade"></div>
+  <div class="wrap">
+    <h1>Leaks fixed. Drains flowing. Hot water back.</h1>
+    <p>Your local plumber for repairs, water heaters and bathroom work, with a clear quote before the job starts.</p>
+    <div class="actions"><a class="btn" href="#contact">Get a quote</a><a href="#leak">See what a drip wastes</a></div>
+  </div>
+  <svg class="wave" viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40q300 45 600 0t600 0t600 0t600 0V80H0Z"/></svg>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"><span>Leak repair</span><span>Drain clearing</span><span>Water heaters</span><span>Sump pumps</span><span>Toilets and taps</span><span>Bathroom rough-ins</span><span>Frozen pipes</span></div></div>
+
+<section class="alt"><div class="wrap split">
+  <h2 class="rv left">Plumbing you don't have to think about twice</h2>
+  <div class="rv right prose">
+    <p>Good plumbing is the kind you forget about. The shower runs hot, the sink drains, the basement stays dry and nothing drips at two in the morning. When one of those stops being true, you want someone who will find the actual cause and fix it, not just patch over it.</p>
+    <p>That's how we like to work. We listen to what you've noticed, take a proper look, and explain what's going on in plain language. You'll hear your options, what each one costs and what we'd do if it were our own home. Then you decide.</p>
+    <p>Whether it's a ten-minute tap repair or new lines for a renovation, we protect your floors, keep the work area tidy and test everything before we pack up.</p>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 class="rv">What we do</h2>
+  <p class="rv">From a dripping tap to a full bathroom. Here's what each job involves.</p>
+  <div class="grid">
+<article class="service rv left"><h3>Leaks and pipe repair</h3><p>A small leak can soak into cabinets, floors and walls long before you see it. We trace the water back to where it starts, which isn't always where it shows up, then repair or replace the damaged section and test it under pressure.</p><ul><li>Burst and pinhole leaks</li><li>Leaking joints and valves</li><li>Damp patches and ceiling stains</li></ul></article>
+<article class="service rv right"><h3>Drains and sewer lines</h3><p>A drain that keeps blocking is usually telling you something. Hair and grease are common culprits, but tree roots, a sagging pipe or a damaged line can be behind it too. We clear the blockage and look for the reason it happened.</p><ul><li>Kitchen, tub and shower drains</li><li>Toilets that back up</li><li>Main line blockages</li></ul></article>
+<article class="service rv left"><h3>Water heaters</h3><p>Running out of hot water halfway through a shower gets old quickly. We check whether your unit can be repaired, and if it's time to replace it, we help you pick a size that suits how your household uses hot water.</p><ul><li>No hot water or too little</li><li>Leaking or noisy tanks</li><li>Tank and tankless installs</li></ul></article>
+<article class="service rv right"><h3>Bathrooms and kitchens</h3><p>Renovating is the best time to get the plumbing right, before the walls close up. We plan where the supply and drain lines go, rough them in, and come back to connect your fixtures once the finishes are done.</p><ul><li>Sinks, taps and dishwashers</li><li>Toilets, tubs and showers</li><li>Moving or adding fixtures</li></ul></article>
+<article class="service rv left"><h3>Sump pumps</h3><p>A sump pump sits quietly until the day you really need it. We test existing pumps, replace worn ones and check that the water is being sent well away from your foundation.</p><ul><li>Testing and replacement</li><li>Float switch problems</li><li>Backup pump options</li></ul></article>
+<article class="service rv right"><h3>Frozen pipes</h3><p>Pipes in crawl spaces, garages and outside walls are the first to freeze. We thaw them safely, repair any splits and suggest ways to stop it happening again next winter.</p><ul><li>Thawing and repair</li><li>Outdoor tap shut-offs</li><li>Insulation advice</li></ul></article>
+  </div>
+</div></section>
+
+<section class="drip" id="leak"><div class="wrap split">
+  <div class="rv left">
+    <h2>That little drip adds up</h2>
+    <p>Count the drips from your tap for one minute, then move the slider to see roughly how much water goes down the drain in a year.</p>
+    <label for="dpm">Drips per minute: <b id="n">30</b></label>
+    <input type="range" id="dpm" min="1" max="120" value="30">
+    <a class="btn" href="#contact">Get it fixed</a>
+  </div>
+  <div class="meter rv right">
+    <div class="tank"><div class="water" id="water"></div></div>
+    <output id="litres" for="dpm">3,942 L</output>
+    <p>per year, at about 0.25 mL a drip</p>
+  </div>
+</div></section>
+
+<section id="urgent" class="alt"><div class="wrap">
+  <h2 class="rv">Water where it shouldn't be?</h2>
+  <p class="rv">A few quick steps can limit the damage while you wait for help. Only do what you can do safely, and stay clear of water near outlets or electrical equipment.</p>
+  <div class="grid">
+<article class="service rv left"><h3>A pipe has burst</h3><p>Close the main shut-off valve, usually found where the water line enters the house. Then open the cold taps to drain what's left in the pipes. Move belongings out of the way and take a few photos for your insurer.</p></article>
+<article class="service rv right"><h3>A toilet is overflowing</h3><p>Turn the small valve behind the toilet clockwise to stop the water. If it won't budge, close the main valve. Don't flush again until the blockage has been cleared.</p></article>
+<article class="service rv left"><h3>The water heater is leaking</h3><p>Shut off the cold water supply to the tank. Switch off its breaker if it's electric, or set the gas control to off. If you smell gas, leave the house right away and call your gas emergency line from outside.</p></article>
+<article class="service rv right"><h3>A pipe has frozen</h3><p>Open the tap it feeds, then warm the pipe gently with a hair dryer or warm towels, starting at the tap end. Never use an open flame. If the pipe is split, shut off the main before it thaws.</p></article>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 class="rv">What we work on</h2>
+  <p class="rv">From sinks and showers to hot water and pipework.</p>
+  <div class="gallery">
+    <figure class="ph rv wipe" data-img="images/bathroom.jpg"><img src="images/bathroom.jpg" alt="White tiled bathroom with a vanity and walk-in shower" loading="lazy" onerror="this.remove()"><figcaption>Bathrooms</figcaption></figure>
+    <figure class="ph rv wipe" style="--d:.12s" data-img="images/water-heater.jpg"><img src="images/water-heater.jpg" alt="Rooftop solar water heater" loading="lazy" onerror="this.remove()"><figcaption>Water heaters</figcaption></figure>
+    <figure class="ph rv wipe" style="--d:.24s" data-img="images/kitchen.jpg"><img src="images/kitchen.jpg" alt="Black kitchen tap running into a sink" loading="lazy" onerror="this.remove()"><figcaption>Kitchens</figcaption></figure>
+    <figure class="ph rv wipe" style="--d:.36s" data-img="images/pipes.jpg"><img src="images/pipes.jpg" alt="Yellow flanged pipe along a brick wall" loading="lazy" onerror="this.remove()"><figcaption>Pipework</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap split">
+  <div class="ph rv wipe" data-img="images/plumber.jpg"><img src="images/plumber.jpg" alt="Plumber working on the pipes under a kitchen sink" loading="lazy" onerror="this.remove()"></div>
+  <div class="rv right">
+    <h2>Straight answers, tidy work</h2>
+    <p>We're a small local crew. Here's how a job goes.</p>
+    <ol class="steps">
+      <li><h3>Tell us what's wrong</h3><p>Send the form with a short description.</p></li>
+      <li><h3>Get a clear quote</h3><p>We look at the problem and agree the price with you first.</p></li>
+      <li><h3>We fix it and clean up</h3><p>We test the work and leave the space as we found it.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="care"><div class="wrap">
+  <h2 class="rv">Look after your plumbing</h2>
+  <p class="rv">A little attention through the year can head off some of the most common and costly problems.</p>
+  <div class="grid">
+<article class="service rv left"><h3>Spring</h3><p>Test your sump pump by slowly pouring a bucket of water into the pit. Check outdoor taps for splits left behind by the freeze, and look around the basement for new damp patches.</p></article>
+<article class="service rv right"><h3>Summer</h3><p>Look under sinks and around the toilet base for drips or soft flooring. Check washing machine hoses for bulges or cracks and replace any that look tired.</p></article>
+<article class="service rv left"><h3>Fall</h3><p>Disconnect garden hoses, shut off and drain outdoor taps, and insulate pipes in unheated spaces. Clear leaves away from outside drains.</p></article>
+<article class="service rv right"><h3>Winter</h3><p>Keep the heat on if you're away, and have someone check the house. In a cold snap, opening cabinet doors lets warm air reach pipes on outside walls.</p></article>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <h2 class="rv">Common questions</h2>
+  <details class="rv"><summary>Where is my main shut-off valve?</summary><p>Most often where the water line comes into the house: in the basement, crawl space or utility room, near the water meter or pressure tank. Find it now and make sure everyone at home knows where it is.</p></details>
+  <details class="rv"><summary>Should I use chemical drain cleaner?</summary><p>We'd avoid it. It often clears only part of a blockage and can damage some pipes and fixtures. If you've already poured some in, tell us before we start, because it can burn skin and eyes.</p></details>
+  <details class="rv"><summary>Should I repair or replace my water heater?</summary><p>It depends on its age and what's wrong. A failed element or valve is often worth repairing. A tank that's leaking from the body, or is around ten years old and giving trouble, is usually better replaced.</p></details>
+  <details class="rv"><summary>Why is my water pressure low?</summary><p>If it's one tap, a clogged aerator is a likely cause. If it's the whole house, it could be a partly closed valve, a leak, ageing pipes or a problem with the supply or well pump.</p></details>
+  <details class="rv"><summary>Why does my toilet keep running?</summary><p>Usually a worn flapper or a fill valve that isn't shutting off properly. It's a small repair, and worth doing soon because a running toilet can waste a lot of water.</p></details>
+  <details class="rv"><summary>Can you quote from a photo?</summary><p>Photos and a short description help us prepare. Attach them to your email before you send it. We agree the price with you after we've seen the problem.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap split">
+  <div class="rv left">
+    <h2>Get a quote</h2>
+    <p>Tell us what's going on and we'll get back to you. If water is pouring out right now, close your main shut-off valve first.</p>
+  </div>
+  <form class="rv right" id="form">
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>What do you need?<select name="job"><option>Leak repair</option><option>Blocked drain</option><option>Water heater</option><option>Bathroom or kitchen</option><option>Something else</option></select></label>
+    <label>About the job<textarea name="msg" rows="4" required></textarea></label>
+    <button class="btn">Email my request</button>
+    <p id="note" role="status">This opens your email app with the details filled in. Press send there.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Copperline Plumbing</div></footer>
+
+<script>
+const EMAIL='hello@example.com'; // change to the plumber's email
+const $=s=>document.querySelector(s);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px -60px'});
+// clip-path can hide an element from the observer, so wiped items are watched through their parent
+document.querySelectorAll('.rv:not(.wipe)').forEach(el=>io.observe(el));
+const wipes=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope>.wipe').forEach(w=>w.classList.add('in'));wipes.unobserve(e.target)}}),{rootMargin:'0px 0px -120px'});
+new Set([...document.querySelectorAll('.wipe')].map(w=>w.parentElement)).forEach(p=>wipes.observe(p));
+
+function scrolled(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('.pipe').style.setProperty('--p',max?scrollY/max:0);
+  $('header').classList.toggle('solid',scrollY>40);
+}
+addEventListener('scroll',scrolled,{passive:true});scrolled();
+
+$('#menu').onclick=e=>e.target.setAttribute('aria-expanded',$('.links').classList.toggle('open'));
+$('.links').onclick=()=>{$('.links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')};
+
+let last=0;
+$('.hero').addEventListener('pointermove',e=>{
+  if(e.timeStamp-last<220)return;last=e.timeStamp;
+  const h=e.currentTarget,r=h.getBoundingClientRect(),d=document.createElement('span');
+  d.className='ripple';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';
+  h.append(d);setTimeout(()=>d.remove(),1400);
+});
+
+$('#dpm').oninput=e=>{
+  const v=+e.target.value;
+  $('#n').textContent=v;
+  $('#litres').textContent=Math.round(v*1440*365*.25/1000).toLocaleString('en-CA')+' L';
+  $('#water').style.height=Math.max(5,v/1.2)+'%';
+};
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Quote request: '+f.get('job'))}&body=${encodeURIComponent(f.get('msg')+'\n\n'+f.get('name')+'\n'+f.get('phone'))}`;
+};
+$('#tick').innerHTML+=$('#tick').innerHTML;
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
